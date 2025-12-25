@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENiAC Staking | Stake & Earn Rewards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/ethereum.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>ENiAC Staking</span>
+            </div>
+            <div class="wallet-section">
+                <div class="network-badge" id="networkBadge">
+                    <i class="fas fa-circle"></i>
+                    <span>Not Connected</span>
+                </div>
+                <button class="connect-btn" id="connectBtn">
+                    <i class="fas fa-wallet"></i>
+                    <span>Connect Wallet</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Stake ENiAC Tokens</h1>
+                <p class="subtitle">Earn passive income with industry-leading APY. Secure, transparent, and efficient.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>28.5% APY</h3>
+                            <p>Average Returns</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStakers">1,250+</h3>
+                            <p>Active Stakers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStaked">5.2M+</h3>
+                            <p>ENiAC Staked</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Stake Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-lock"></i> Stake ENiAC</h2>
+                    <div class="card-badge">Live</div>
+                </div>
+                
+                <div class="balance-info">
+                    <div class="balance-item">
+                        <span class="label">Wallet Balance</span>
+                        <span class="value" id="walletBalance">0 ENiAC</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="label">Staked Amount</span>
+                        <span class="value" id="stakedAmount">0 ENiAC</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="label">Pending Rewards</span>
+                        <span class="value reward" id="pendingRewards">0 ENiAC</span>
+                    </div>
+                </div>
+
+                <!-- Stake Form -->
+                <div class="stake-form">
+                    <div class="form-group">
+                        <label for="stakeAmount">Amount to Stake</label>
+                        <div class="input-with-max">
+                            <input 
+                                type="number" 
+                                id="stakeAmount" 
+                                placeholder="0.0" 
+                                min="0" 
+                                step="0.1"
+                            >
+                            <button class="max-btn" id="maxBtn">MAX</button>
+                        </div>
+                        <div class="balance-hint">
+                            Available: <span id="availableBalance">0</span> ENiAC
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="approveBtn" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            Approve
+                        </button>
+                        <button class="btn btn-primary" id="stakeBtn" disabled>
+                            <i class="fas fa-lock"></i>
+                            Stake
+                        </button>
+                        <button class="btn btn-danger" id="unstakeBtn" disabled>
+                            <i class="fas fa-unlock"></i>
+                            Unstake
+                        </button>
+                        <button class="btn btn-warning" id="claimBtn" disabled>
+                            <i class="fas fa-gift"></i>
+                            Claim Rewards
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>First, approve ENiAC tokens for staking. Then you can stake and earn rewards.</p>
+                </div>
+            </div>
+
+            <!-- Pools Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-swimming-pool"></i> Farming Pools</h2>
+                    <div class="card-badge">3 Active</div>
+                </div>
+
+                <div class="pools-list" id="poolsList">
+                    <!-- Pool 1 -->
+                    <div class="pool-item">
+                        <div class="pool-header">
+                            <div class="pool-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="pool-info">
+                                <h3>ENiAC Single Stake</h3>
+                                <div class="pool-tags">
+                                    <span class="tag tag-success">Low Risk</span>
+                                    <span class="tag tag-primary">1x Multiplier</span>
+                                </div>
+                            </div>
+                            <div class="pool-apy">
+                                <span class="apy-badge">28.5% APY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pool-stats">
+                            <div class="stat">
+                                <span>Your Stake</span>
+                                <strong id="pool1Stake">0 ENiAC</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Rewards</span>
+                                <strong class="reward" id="pool1Rewards">0 ENiAC</strong>
+                            </div>
+                            <div class="stat">
+                                <span>TVL</span>
+                                <strong>$2.1M</strong>
+                            </div>
+                        </div>
+
+                        <div class="pool-actions">
+                            <button class="btn btn-outline" onclick="stakeInPool(1)">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                            <button class="btn btn-outline" onclick="withdrawFromPool(1)">
+                                <i class="fas fa-minus"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pool 2 -->
+                    <div class="pool-item">
+                        <div class="pool-header">
+                            <div class="pool-icon">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <div class="pool-info">
+                                <h3>ENiAC-ETH LP</h3>
+                                <div class="pool-tags">
+                                    <span class="tag tag-warning">Medium Risk</span>
+                                    <span class="tag tag-primary">2x Multiplier</span>
+                                </div>
+                            </div>
+                            <div class="pool-apy">
+                                <span class="apy-badge">45.7% APY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pool-stats">
+                            <div class="stat">
+                                <span>Your Stake</span>
+                                <strong id="pool2Stake">0 LP</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Rewards</span>
+                                <strong class="reward" id="pool2Rewards">0 ENiAC</strong>
+                            </div>
+                            <div class="stat">
+                                <span>TVL</span>
+                                <strong>$3.8M</strong>
+                            </div>
+                        </div>
+
+                        <div class="pool-actions">
+                            <button class="btn btn-outline" onclick="stakeInPool(2)">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                            <button class="btn btn-outline" onclick="withdrawFromPool(2)">
+                                <i class="fas fa-minus"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pool 3 -->
+                    <div class="pool-item">
+                        <div class="pool-header">
+                            <div class="pool-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="pool-info">
+                                <h3>ENiAC-USDT LP</h3>
+                                <div class="pool-tags">
+                                    <span class="tag tag-warning">Medium Risk</span>
+                                    <span class="tag tag-primary">1.5x Multiplier</span>
+                                </div>
+                            </div>
+                            <div class="pool-apy">
+                                <span class="apy-badge">32.1% APY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pool-stats">
+                            <div class="stat">
+                                <span>Your Stake</span>
+                                <strong id="pool3Stake">0 LP</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Rewards</span>
+                                <strong class="reward" id="pool3Rewards">0 ENiAC</strong>
+                            </div>
+                            <div class="stat">
+                                <span>TVL</span>
+                                <strong>$1.5M</strong>
+                            </div>
+                        </div>
+
+                        <div class="pool-actions">
+                            <button class="btn btn-outline" onclick="stakeInPool(3)">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                            <button class="btn btn-outline" onclick="withdrawFromPool(3)">
+                                <i class="fas fa-minus"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2>How Staking Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Connect Wallet</h3>
+                    <p>Connect your MetaMask wallet to Ethereum Mainnet</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Approve Tokens</h3>
+                    <p>Approve ENiAC tokens for the staking contract</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Stake & Earn</h3>
+                    <p>Stake your tokens and start earning rewards instantly</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ENiAC Staking</h3>
+                <p>Secure and efficient yield farming platform on Ethereum</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Smart Contracts</h3>
+                <div class="contract-links">
+                    <a href="https://etherscan.io/address/0xafF339de48848d0F8B5704909Ac94e8E8D7E3415" target="_blank">
+                        <i class="fas fa-file-contract"></i> ENiAC Token
+                    </a>
+                    <a href="https://etherscan.io/address/0x564DF71B75855d63c86a267206Cd0c9e35c92789" target="_blank">
+                        <i class="fas fa-chess-queen"></i> MasterChef
+                    </a>
+                    <a href="https://etherscan.io/address/0x1d30e4a1357C6e9ee2a983348aFDb558A1BD2976" target="_blank">
+                        <i class="fas fa-vault"></i> Vault
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Need Help?</h3>
+                <p>Join our community for support</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 ENiAC Staking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transaction</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tx-status">
+                    <div class="spinner"></div>
+                    <p id="modalMessage">Waiting for confirmation...</p>
+                </div>
+                <div id="txDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.0/dist/ethers.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
